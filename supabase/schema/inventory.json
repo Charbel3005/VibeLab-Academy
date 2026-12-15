@@ -1,0 +1,2160 @@
+{
+  "tables": [
+    {
+      "table": "activite_evenements",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int8",
+          "name": "session_id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "action",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "activite_sessions",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "uuid",
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "debut",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "dernier_signal",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "action",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "appareil",
+          "type": "text",
+          "default": "'Ordinateur'::text",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "admins",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "uuid",
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "badges",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "uuid",
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "type",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "delivre_le",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "equipe_administrative",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "uuid",
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "nom_complet",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "fonction",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "presentation",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "jsonb",
+          "name": "responsabilites",
+          "type": "jsonb",
+          "default": "'[]'::jsonb",
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "note_interne",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "photo_url",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "ordre",
+          "type": "integer",
+          "default": "0",
+          "nullable": "NO"
+        },
+        {
+          "udt": "bool",
+          "name": "actif",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "faq",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "question",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "reponse",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "ordre",
+          "type": "integer",
+          "default": "0",
+          "nullable": "NO"
+        },
+        {
+          "udt": "bool",
+          "name": "actif",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "inscription_modules",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "inscription_id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "module_slug",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "prix_fcfa",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "inscriptions",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "uuid",
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "nom_complet",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "email",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "telephone",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "pays",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "message",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "statut",
+          "type": "text",
+          "default": "'nouvelle'::text",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "modules",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "text",
+          "name": "slug",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "numero",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "titre",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "categorie",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "prix_fcfa",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "duree_semaines",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "ordre",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "bool",
+          "name": "actif",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "offre_ref_modules",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "text",
+          "name": "offre_slug",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "ref_module_slug",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "etape_min",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "etape_max",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "paiements",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int8",
+          "name": "inscription_id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "montant_fcfa",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "reference_momo",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "numero_payeur",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "statut",
+          "type": "text",
+          "default": "'en_attente'::text",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "identifiants_retires_le",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int2",
+          "name": "tranche",
+          "type": "smallint",
+          "default": "1",
+          "nullable": "NO"
+        },
+        {
+          "udt": "int2",
+          "name": "nb_tranches",
+          "type": "smallint",
+          "default": "1",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "parcours",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "uuid",
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "module_slug",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "date",
+          "name": "date_debut",
+          "type": "date",
+          "default": "CURRENT_DATE",
+          "nullable": "NO"
+        },
+        {
+          "udt": "date",
+          "name": "date_fin",
+          "type": "date",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "progression",
+          "type": "integer",
+          "default": "0",
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "statut",
+          "type": "text",
+          "default": "'en_cours'::text",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "profiles",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "uuid",
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "nom_complet",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "telephone",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "matricule",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ref_chapitres",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int8",
+          "name": "etape_id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "numero",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "titre",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "description",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "bool",
+          "name": "provisoire",
+          "type": "boolean",
+          "default": "false",
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "ordre",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "statut",
+          "type": "text",
+          "default": "'bientot_disponible'::text",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ref_etapes",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "module_slug",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "numero",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "titre",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "objectif",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "_text",
+          "name": "travaux_pratiques",
+          "type": "ARRAY",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "validation",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "ordre",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "statut",
+          "type": "text",
+          "default": "'bientot_disponible'::text",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ref_lecons",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int8",
+          "name": "chapitre_id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "numero",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "slug",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "titre",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "_text",
+          "name": "objectifs",
+          "type": "ARRAY",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "prerequis",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "jsonb",
+          "name": "contenu",
+          "type": "jsonb",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "version",
+          "type": "integer",
+          "default": "1",
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "ordre",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "statut",
+          "type": "text",
+          "default": "'brouillon'::text",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ref_modules",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "text",
+          "name": "slug",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "numero",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "titre",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "finalite",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "projet_final",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "_text",
+          "name": "criteres_validation",
+          "type": "ARRAY",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "precautions",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "ordre",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "statut",
+          "type": "text",
+          "default": "'bientot_disponible'::text",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "site_settings",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "text",
+          "name": "cle",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "valeur",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "suivi_lecons",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "uuid",
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int8",
+          "name": "parcours_id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int8",
+          "name": "lecon_id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "tentatives",
+          "type": "integer",
+          "default": "0",
+          "nullable": "NO"
+        },
+        {
+          "udt": "int4",
+          "name": "dernier_score",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "meilleur_score",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "jsonb",
+          "name": "reponses",
+          "type": "jsonb",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "bool",
+          "name": "validee",
+          "type": "boolean",
+          "default": "false",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "date_validation",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "temoignages",
+      "schema": "public",
+      "columns": [
+        {
+          "udt": "uuid",
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "uuid",
+          "name": "auteur_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "type_contributeur",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "parcours",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "identite",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "nom_affiche",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "contenu",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "bool",
+          "name": "consentement",
+          "type": "boolean",
+          "default": "false",
+          "nullable": "NO"
+        },
+        {
+          "udt": "bool",
+          "name": "publie",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "NO"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "categorie",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "region",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "pays",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "langue",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "udt": "text",
+          "name": "contenu_fr",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "faq_20261213",
+      "schema": "sauvegarde",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "question",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "reponse",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "ordre",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "bool",
+          "name": "actif",
+          "type": "boolean",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "fonctions_20261214",
+      "schema": "sauvegarde",
+      "columns": [
+        {
+          "udt": "name",
+          "name": "nom",
+          "type": "name",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "definition",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "modules_20261213",
+      "schema": "sauvegarde",
+      "columns": [
+        {
+          "udt": "text",
+          "name": "slug",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "numero",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "titre",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "categorie",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "prix_fcfa",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "duree_semaines",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "ordre",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "bool",
+          "name": "actif",
+          "type": "boolean",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "parcours_20261214",
+      "schema": "sauvegarde",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "uuid",
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "module_slug",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "date",
+          "name": "date_debut",
+          "type": "date",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "date",
+          "name": "date_fin",
+          "type": "date",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "progression",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "statut",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ref_lecons_20261213_avant_enrichissement",
+      "schema": "sauvegarde",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int8",
+          "name": "chapitre_id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "numero",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "slug",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "titre",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "_text",
+          "name": "objectifs",
+          "type": "ARRAY",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "prerequis",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "jsonb",
+          "name": "contenu",
+          "type": "jsonb",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "version",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "ordre",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "statut",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ref_lecons_20261215_avant_numerotation",
+      "schema": "sauvegarde",
+      "columns": [
+        {
+          "udt": "int8",
+          "name": "id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int8",
+          "name": "chapitre_id",
+          "type": "bigint",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "numero",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "slug",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "titre",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "_text",
+          "name": "objectifs",
+          "type": "ARRAY",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "prerequis",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "jsonb",
+          "name": "contenu",
+          "type": "jsonb",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "version",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "int4",
+          "name": "ordre",
+          "type": "integer",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "statut",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "site_settings_20261213",
+      "schema": "sauvegarde",
+      "columns": [
+        {
+          "udt": "text",
+          "name": "cle",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "text",
+          "name": "valeur",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "udt": "timestamptz",
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "name": "admin_tout_badges",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "badges",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "badges_lecture_perso",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "badges",
+      "using": "(user_id = ( SELECT auth.uid() AS uid))",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "equipe_admin_gestion",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "equipe_administrative",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "equipe_publique_lecture",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "equipe_administrative",
+      "using": "(actif = true)",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "admin_tout_faq",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "faq",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "faq_lecture_publique",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "faq",
+      "using": "actif",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "admin_tout_insc_modules",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "inscription_modules",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "insc_modules_lecture_perso",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "inscription_modules",
+      "using": "(EXISTS ( SELECT 1\n   FROM inscriptions i\n  WHERE ((i.id = inscription_modules.inscription_id) AND (i.user_id = ( SELECT auth.uid() AS uid)))))",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "admin_tout_inscriptions",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "inscriptions",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "inscription_lecture_perso",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "inscriptions",
+      "using": "(user_id = ( SELECT auth.uid() AS uid))",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "admin_tout_modules",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "modules",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "modules_lecture_publique",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "modules",
+      "using": "actif",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "admin_tout_offre_ref",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "offre_ref_modules",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "offre_ref_lecture",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "offre_ref_modules",
+      "using": "true",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "admin_tout_paiements",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "paiements",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "admin_tout_parcours",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "parcours",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "parcours_lecture_perso",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "parcours",
+      "using": "(user_id = ( SELECT auth.uid() AS uid))",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "admin_tout_profiles",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "profiles",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "profil_creation_perso",
+      "check": "(id = ( SELECT auth.uid() AS uid))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "profiles",
+      "using": null,
+      "schema": "public",
+      "command": "INSERT"
+    },
+    {
+      "name": "profil_lecture_perso",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "profiles",
+      "using": "(id = ( SELECT auth.uid() AS uid))",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "profil_maj_perso",
+      "check": "(id = ( SELECT auth.uid() AS uid))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "profiles",
+      "using": "(id = ( SELECT auth.uid() AS uid))",
+      "schema": "public",
+      "command": "UPDATE"
+    },
+    {
+      "name": "admin_tout_ref_chapitres",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "ref_chapitres",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "ref_chapitres_lecture",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "ref_chapitres",
+      "using": "(statut <> 'archive'::text)",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "admin_tout_ref_etapes",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "ref_etapes",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "ref_etapes_lecture",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "ref_etapes",
+      "using": "(statut <> 'archive'::text)",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "admin_tout_ref_lecons",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "ref_lecons",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "ref_lecons_lecture_progressive",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "ref_lecons",
+      "using": "lecon_est_accessible(id)",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "admin_tout_ref_modules",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "ref_modules",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "ref_modules_lecture",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "ref_modules",
+      "using": "(statut <> 'archive'::text)",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "admin_tout_settings",
+      "check": "( SELECT is_admin() AS is_admin)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "site_settings",
+      "using": "( SELECT is_admin() AS is_admin)",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "settings_lecture_publique",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "site_settings",
+      "using": "true",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "suivi_lecons_lecture_perso",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "suivi_lecons",
+      "using": "((user_id = ( SELECT auth.uid() AS uid)) OR ( SELECT is_admin() AS is_admin))",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "Administration des temoignages",
+      "check": "is_admin()",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "temoignages",
+      "using": "is_admin()",
+      "schema": "public",
+      "command": "ALL"
+    },
+    {
+      "name": "Lecture publique des temoignages",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "temoignages",
+      "using": "(publie = true)",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "Soumission directe des temoignages",
+      "check": "((auteur_id = ( SELECT auth.uid() AS uid)) AND (publie = true) AND (consentement = true) AND (((type_contributeur = 'apprenant'::text) AND (EXISTS ( SELECT 1\n   FROM parcours p\n  WHERE ((p.user_id = ( SELECT auth.uid() AS uid)) AND (p.statut = 'en_cours'::text))))) OR ((type_contributeur = 'ancien_membre'::text) AND ((EXISTS ( SELECT 1\n   FROM parcours p\n  WHERE ((p.user_id = ( SELECT auth.uid() AS uid)) AND (p.statut = 'termine'::text)))) OR (EXISTS ( SELECT 1\n   FROM inscriptions i\n  WHERE ((i.user_id = ( SELECT auth.uid() AS uid)) AND (i.statut = 'payee'::text)))))) OR ((type_contributeur = 'formateur'::text) AND ( SELECT is_admin() AS is_admin))))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "temoignages",
+      "using": null,
+      "schema": "public",
+      "command": "INSERT"
+    }
+  ],
+  "functions": [
+    {
+      "args": "p_user uuid, p_nom text",
+      "name": "attribuer_matricule",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.attribuer_matricule(p_user uuid, p_nom text)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v text;\nbegin\n  insert into public.profiles (id, nom_complet) values (p_user, nullif(trim(p_nom),'')) on conflict (id) do nothing;\n  select matricule into v from public.profiles where id = p_user for update;\n  if v is null then\n    v := 'VLA-' || to_char(now(),'YYYY') || '-' || lpad(nextval('public.matricule_seq')::text, 4, '0');\n    update public.profiles set matricule = v where id = p_user;\n  end if;\n  return v;\nend $function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_nom text, p_email text, p_tel text, p_pays text, p_message text, p_modules text[]",
+      "name": "creer_inscription",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.creer_inscription(p_nom text, p_email text, p_tel text, p_pays text, p_message text, p_modules text[])\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare\n  v_id bigint;\n  v_slug text;\n  v_count integer;\n  v_requested integer;\nbegin\n  if nullif(btrim(p_nom), '') is null or length(btrim(p_nom)) > 160\n     or nullif(btrim(p_email), '') is null or length(btrim(p_email)) > 254\n     or btrim(p_email) !~* '^[A-Z0-9.!#$%&''*+/=?^_`{|}~-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$'\n     or (p_tel is not null and length(btrim(p_tel)) > 32)\n     or (p_pays is not null and length(btrim(p_pays)) > 100)\n     or (p_message is not null and length(p_message) > 2000) then\n    raise exception 'Informations d’inscription invalides' using errcode = '22023';\n  end if;\n\n  if p_modules is null or cardinality(p_modules) < 1 then\n    raise exception 'Sélection de modules invalide' using errcode = '22023';\n  end if;\n\n  select count(distinct x) into v_requested\n  from unnest(p_modules) as x;\n  if v_requested <> cardinality(p_modules) then\n    raise exception 'Un même module ne peut pas être sélectionné plusieurs fois' using errcode = '22023';\n  end if;\n\n  select count(*) into v_count\n  from public.modules m\n  where m.slug = any(p_modules) and m.actif;\n  if v_count <> cardinality(p_modules) then\n    raise exception 'Un ou plusieurs modules ne sont pas disponibles' using errcode = '22023';\n  end if;\n\n  insert into public.inscriptions (user_id, nom_complet, email, telephone, pays, message)\n  values ((select auth.uid()), btrim(p_nom), lower(btrim(p_email)),\n          nullif(btrim(p_tel), ''), nullif(btrim(p_pays), ''), nullif(btrim(p_message), ''))\n  returning id into v_id;\n\n  foreach v_slug in array p_modules loop\n    insert into public.inscription_modules (inscription_id, module_slug, prix_fcfa)\n    select v_id, m.slug, m.prix_fcfa\n    from public.modules m\n    where m.slug = v_slug and m.actif;\n  end loop;\n\n  return v_id;\nend;\n$function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_inscription bigint, p_reference text, p_numero text",
+      "name": "declarer_acompte",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.declarer_acompte(p_inscription bigint, p_reference text, p_numero text)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_total integer; v_id bigint;\nbegin\n  if p_inscription is null\n     or nullif(btrim(p_reference), '') is null\n     or length(btrim(p_reference)) > 120\n     or (p_numero is not null and length(btrim(p_numero)) > 32) then\n    raise exception 'Informations de paiement invalides' using errcode = '22023';\n  end if;\n\n  perform pg_catalog.pg_advisory_xact_lock(71001, p_inscription::integer);\n  perform 1 from public.inscriptions\n   where id = p_inscription and statut = 'nouvelle'\n   for update;\n  if not found then raise exception 'Inscription invalide'; end if;\n\n  select coalesce(sum(prix_fcfa),0) into v_total\n    from public.inscription_modules where inscription_id = p_inscription;\n  if v_total < 30000 then raise exception 'Paiement en deux fois indisponible'; end if;\n\n  if exists (select 1 from public.paiements\n             where inscription_id = p_inscription and statut <> 'rejete') then\n    raise exception 'Un paiement est déjà en attente ou validé pour cette inscription';\n  end if;\n  if exists (select 1 from public.paiements\n             where reference_momo = btrim(p_reference) and statut <> 'rejete') then\n    raise exception 'Cette référence de paiement est déjà utilisée';\n  end if;\n\n  insert into public.paiements\n    (inscription_id, montant_fcfa, reference_momo, numero_payeur, tranche, nb_tranches)\n  values\n    (p_inscription, (v_total + 1) / 2, btrim(p_reference), nullif(btrim(p_numero), ''), 1, 2)\n  returning id into v_id;\n  return v_id;\nend\n$function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_inscription bigint, p_reference text, p_numero text",
+      "name": "declarer_paiement",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.declarer_paiement(p_inscription bigint, p_reference text, p_numero text)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_total integer; v_id bigint;\nbegin\n  if p_inscription is null\n     or nullif(btrim(p_reference), '') is null\n     or length(btrim(p_reference)) > 120\n     or (p_numero is not null and length(btrim(p_numero)) > 32) then\n    raise exception 'Informations de paiement invalides' using errcode = '22023';\n  end if;\n\n  perform pg_catalog.pg_advisory_xact_lock(71001, p_inscription::integer);\n  perform 1 from public.inscriptions\n   where id = p_inscription and statut = 'nouvelle'\n   for update;\n  if not found then raise exception 'Inscription invalide'; end if;\n\n  select coalesce(sum(prix_fcfa),0) into v_total\n    from public.inscription_modules where inscription_id = p_inscription;\n  if v_total <= 0 then raise exception 'Montant de paiement invalide'; end if;\n\n  if exists (select 1 from public.paiements\n             where inscription_id = p_inscription and statut <> 'rejete') then\n    raise exception 'Un paiement est déjà en attente ou validé pour cette inscription';\n  end if;\n  if exists (select 1 from public.paiements\n             where reference_momo = btrim(p_reference) and statut <> 'rejete') then\n    raise exception 'Cette référence de paiement est déjà utilisée';\n  end if;\n\n  insert into public.paiements (inscription_id, montant_fcfa, reference_momo, numero_payeur)\n  values (p_inscription, v_total, btrim(p_reference), nullif(btrim(p_numero), ''))\n  returning id into v_id;\n  return v_id;\nend\n$function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_email text, p_reference_initiale text, p_reference text, p_numero text",
+      "name": "declarer_solde",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.declarer_solde(p_email text, p_reference_initiale text, p_reference text, p_numero text)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_insc bigint; v_paye integer; v_total integer; v_id bigint;\nbegin\n  if nullif(btrim(p_email), '') is null\n     or nullif(btrim(p_reference_initiale), '') is null\n     or nullif(btrim(p_reference), '') is null\n     or length(btrim(p_reference)) > 120\n     or (p_numero is not null and length(btrim(p_numero)) > 32) then\n    raise exception 'Informations de paiement invalides' using errcode = '22023';\n  end if;\n\n  select p.inscription_id, p.montant_fcfa into v_insc, v_paye\n  from public.paiements p\n  join public.inscriptions i on i.id = p.inscription_id\n  where p.reference_momo = btrim(p_reference_initiale)\n    and lower(i.email) = lower(btrim(p_email))\n    and p.tranche = 1 and p.nb_tranches = 2 and p.statut = 'valide'\n  limit 1;\n\n  if v_insc is null then raise exception 'Aucun solde attendu'; end if;\n\n  perform pg_catalog.pg_advisory_xact_lock(71001, v_insc::integer);\n  perform 1 from public.inscriptions where id = v_insc and statut = 'payee' for update;\n  if not found then raise exception 'Inscription non éligible au paiement du solde'; end if;\n\n  if exists (select 1 from public.paiements\n             where inscription_id = v_insc and tranche = 2 and nb_tranches = 2\n               and statut <> 'rejete') then\n    raise exception 'Le solde a déjà été déclaré';\n  end if;\n  if exists (select 1 from public.paiements\n             where reference_momo = btrim(p_reference) and statut <> 'rejete') then\n    raise exception 'Cette référence de paiement est déjà utilisée';\n  end if;\n\n  select coalesce(sum(prix_fcfa),0) into v_total\n    from public.inscription_modules where inscription_id = v_insc;\n  if v_total <= v_paye then raise exception 'Montant du solde invalide'; end if;\n\n  insert into public.paiements\n    (inscription_id, montant_fcfa, reference_momo, numero_payeur, tranche, nb_tranches)\n  values\n    (v_insc, v_total - v_paye, btrim(p_reference), nullif(btrim(p_numero), ''), 2, 2)\n  returning id into v_id;\n  return v_id;\nend\n$function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_email text",
+      "name": "etat_compte",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.etat_compte(p_email text)\n RETURNS TABLE(id uuid, deja_connecte boolean, est_admin boolean)\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select u.id, u.last_sign_in_at is not null, exists(select 1 from public.admins a where a.user_id = u.id)\n  from auth.users u where lower(u.email) = lower(trim(p_email)) limit 1;\n$function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_debut date, p_semaines integer",
+      "name": "fin_acces",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.fin_acces(p_debut date, p_semaines integer)\n RETURNS date\n LANGUAGE sql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\n  select case when p_semaines is null then (p_debut + interval '12 months')::date\n              else (p_debut + p_semaines * 7 + interval '6 months')::date end\n$function$\n",
+      "security_definer": false
+    },
+    {
+      "args": "",
+      "name": "historique_admin",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.historique_admin()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r jsonb;\nbegin\n  if not coalesce((select public.is_admin()), false) then raise exception 'acces refuse' using errcode = '42501'; end if;\n  select jsonb_build_object(\n    'eleves', coalesce((\n      select jsonb_agg(x order by x.en_ligne desc, x.derniere_activite desc nulls last, x.nom)\n      from (\n        select p.nom_complet as nom, p.matricule, u.email, u.last_sign_in_at as derniere_authentification,\n          coalesce(d.dernier_signal > now() - interval '2 minutes', false) as en_ligne,\n          d.dernier_signal as derniere_activite, d.action, d.appareil,\n          (select count(*) from public.activite_sessions s where s.user_id = p.id and s.debut > now() - interval '7 days') as connexions_7j,\n          (select count(*) from public.activite_sessions s where s.user_id = p.id and s.debut > now() - interval '30 days') as connexions_30j,\n          (select coalesce(round(sum(extract(epoch from s.dernier_signal - s.debut)) / 60), 0) from public.activite_sessions s where s.user_id = p.id and s.debut > now() - interval '30 days') as minutes_30j\n        from public.profiles p\n        join auth.users u on u.id = p.id\n        left join lateral (select s.* from public.activite_sessions s where s.user_id = p.id order by s.dernier_signal desc limit 1) d on true\n        where not exists (select 1 from public.admins a where a.user_id = p.id)\n      ) x), '[]'::jsonb),\n    'sessions', coalesce((\n      select jsonb_agg(y order by y.debut desc)\n      from (\n        select p.nom_complet as nom, s.debut, s.dernier_signal as fin, s.appareil,\n          (select jsonb_agg(jsonb_build_object('a', e.action, 't', e.created_at) order by e.id) from public.activite_evenements e where e.session_id = s.id) as actions\n        from public.activite_sessions s join public.profiles p on p.id = s.user_id\n        order by s.debut desc limit 100\n      ) y), '[]'::jsonb),\n    'qcm', coalesce((\n      select jsonb_agg(z order by z.quand desc)\n      from (\n        select p.nom_complet as nom, 'Leçon ' || l.numero || ' : ' || l.titre as lecon, s.dernier_score as score, s.tentatives, s.validee, s.updated_at as quand\n        from public.suivi_lecons s\n        join public.profiles p on p.id = s.user_id\n        join public.ref_lecons l on l.id = s.lecon_id\n        where not exists (select 1 from public.admins a where a.user_id = p.id)\n        order by s.updated_at desc limit 50\n      ) z), '[]'::jsonb)\n  ) into r;\n  return r;\nend $function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "is_admin",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.is_admin()\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select exists (select 1 from public.admins where user_id = (select auth.uid()));\n$function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_lecon_id bigint",
+      "name": "lecon_est_accessible",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.lecon_est_accessible(p_lecon_id bigint)\n RETURNS boolean\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'public', 'auth'\nAS $function$ begin if coalesce(public.is_admin(), false) then return exists (select 1 from public.ref_lecons target where target.id = p_lecon_id); end if; return exists ( select 1 from public.ref_lecons target join public.ref_chapitres c on c.id = target.chapitre_id join public.ref_etapes e on e.id = c.etape_id join public.offre_ref_modules orm on orm.ref_module_slug = e.module_slug join public.parcours p on p.module_slug = orm.offre_slug where target.id = p_lecon_id and target.statut = 'publie' and p.user_id = auth.uid() and p.statut = 'en_cours' and not exists ( select 1 from public.ref_lecons prev join public.ref_chapitres pc on pc.id = prev.chapitre_id join public.ref_etapes pe on pe.id = pc.etape_id where pe.module_slug = e.module_slug and prev.statut = 'publie' and (pe.ordre, pc.ordre, prev.ordre, prev.numero, prev.id) < (e.ordre, c.ordre, target.ordre, target.numero, target.id) and not exists ( select 1 from public.suivi_lecons s where s.user_id = p.user_id and s.parcours_id = p.id and s.lecon_id = prev.id and s.validee = true ) ) ); end; $function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "maj_progression_parcours_depuis_suivi",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.maj_progression_parcours_depuis_suivi()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'public'\nAS $function$\ndeclare\n  v_parcours_id bigint;\n  v_total integer;\n  v_validees integer;\nbegin\n  if tg_op = 'DELETE' then\n    v_parcours_id := old.parcours_id;\n  else\n    v_parcours_id := new.parcours_id;\n  end if;\n\n  if tg_op <> 'DELETE' then\n    if not exists (\n      select 1 from public.parcours p\n      where p.id = new.parcours_id and p.user_id = new.user_id\n    ) then\n      raise exception 'Le suivi doit appartenir au propriétaire du parcours.'\n        using errcode = '23514';\n    end if;\n  end if;\n\n  select count(distinct l.id)::integer\n    into v_total\n  from public.parcours p\n  join public.offre_ref_modules orm on orm.offre_slug = p.module_slug\n  join public.ref_etapes e on e.module_slug = orm.ref_module_slug\n  join public.ref_chapitres c on c.etape_id = e.id\n  join public.ref_lecons l on l.chapitre_id = c.id and l.statut = 'publie'\n  where p.id = v_parcours_id;\n\n  select count(distinct s.lecon_id)::integer\n    into v_validees\n  from public.suivi_lecons s\n  join public.ref_lecons l on l.id = s.lecon_id and l.statut = 'publie'\n  where s.parcours_id = v_parcours_id\n    and s.validee = true;\n\n  update public.parcours\n  set progression = case\n    when coalesce(v_total, 0) = 0 then 0\n    else floor(100.0 * coalesce(v_validees, 0) / v_total)::integer\n  end\n  where id = v_parcours_id;\n\n  if tg_op = 'DELETE' then return old; else return new; end if;\nend;\n$function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_matricule text",
+      "name": "matricule_correct",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.matricule_correct(p_matricule text)\n RETURNS boolean\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nAS $function$\n  select exists(select 1 from public.profiles where id = (select auth.uid()) and upper(matricule) = upper(trim(p_matricule)));\n$function$\n",
+      "security_definer": false
+    },
+    {
+      "args": "p_lecon_id bigint",
+      "name": "obtenir_lecon",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.obtenir_lecon(p_lecon_id bigint)\n RETURNS jsonb\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'public', 'auth'\nAS $function$\n  select jsonb_build_object(\n    'id', l.id,\n    'chapitre_id', l.chapitre_id,\n    'numero', l.numero,\n    'slug', l.slug,\n    'titre', l.titre,\n    'objectifs', to_jsonb(l.objectifs),\n    'prerequis', l.prerequis,\n    'ordre', l.ordre,\n    'contenu',\n      case\n        when jsonb_typeof(l.contenu->'qcm'->'questions') = 'array'\n        then jsonb_set(\n          l.contenu,\n          '{qcm,questions}',\n          coalesce(\n            (\n              select jsonb_agg(q - 'reponse' order by ord)\n              from jsonb_array_elements(l.contenu->'qcm'->'questions') with ordinality as x(q, ord)\n            ),\n            '[]'::jsonb\n          ),\n          false\n        )\n        else l.contenu\n      end\n  )\n  from public.ref_lecons l\n  where l.id = p_lecon_id\n    and l.statut = 'publie'\n    and auth.uid() is not null\n    and public.lecon_est_accessible(l.id);\n$function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_nom text",
+      "name": "preuve_autorisee",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.preuve_autorisee(p_nom text)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_id bigint;\nbegin\n  if p_nom !~ '^[0-9]{1,9}/[0-9]{10,16}\\.(jpg|png|webp)$' then return false; end if;\n  v_id := split_part(p_nom, '/', 1)::bigint;\n  if not exists (select 1 from public.inscriptions where id = v_id and statut = 'nouvelle' and created_at > now() - interval '2 days') then return false; end if;\n  return (select count(*) from storage.objects where bucket_id = 'preuves' and name like v_id || '/%') < 5;\nend $function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "rattacher_inscriptions",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.rattacher_inscriptions()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n  if new.email_confirmed_at is null or new.email is null then return new; end if;\n  begin\n    update public.inscriptions set user_id = new.id\n      where user_id is null and lower(email) = lower(new.email);\n    insert into public.parcours (user_id, module_slug, date_debut, date_fin)\n    select new.id, im.module_slug, current_date,\n           public.fin_acces(current_date, m.duree_semaines)\n    from public.inscriptions i\n    join public.inscription_modules im on im.inscription_id = i.id\n    join public.modules m on m.slug = im.module_slug\n    where i.user_id = new.id and i.statut = 'payee'\n    on conflict (user_id, module_slug) do nothing;\n  exception when others then\n    raise warning 'rattacher_inscriptions: %', sqlerrm;\n  end;\n  return new;\nend $function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_page text, p_mode text, p_lecon bigint, p_appareil text",
+      "name": "signaler_activite",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.signaler_activite(p_page text, p_mode text DEFAULT NULL::text, p_lecon bigint DEFAULT NULL::bigint, p_appareil text DEFAULT NULL::text)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_uid uuid := auth.uid(); v_action text; v_lecon text; v_id bigint; v_prec text;\nbegin\n  if v_uid is null or (select public.is_admin()) then return; end if;\n\n  if p_lecon is not null then\n    select 'leçon ' || l.numero || ' : ' || l.titre into v_lecon from public.ref_lecons l where l.id = p_lecon;\n  end if;\n\n  v_action := case\n    when p_page = 'cours' and p_mode = 'lecon' then 'Lit la ' || coalesce(v_lecon, 'leçon')\n    when p_page = 'cours' and p_mode = 'evaluation' then 'Passe le QCM de la ' || coalesce(v_lecon, 'leçon')\n    when p_page = 'cours' then 'Consulte la liste des leçons'\n    when p_page = 'espace' then 'Est dans son espace élève'\n    when p_page = 'formations' then 'Consulte les formations'\n    when p_page = 'connexion' then 'Est sur la page de connexion'\n    when p_page = 'inscription' then 'Est sur la page d’inscription'\n    when p_page = 'solde' then 'Est sur la page de paiement du solde'\n    when p_page = 'identifiants' then 'Consulte ses identifiants'\n    when p_page in ('index', '') then 'Est sur la page d’accueil'\n    else 'Visite le site'\n  end;\n\n  perform pg_catalog.pg_advisory_xact_lock(72001, pg_catalog.hashtext(v_uid::text));\n\n  select s.id, s.action into v_id, v_prec from public.activite_sessions s\n   where s.user_id = v_uid and s.dernier_signal > now() - interval '30 minutes'\n   order by s.dernier_signal desc limit 1;\n\n  if v_id is null then\n    insert into public.activite_sessions (user_id, action, appareil)\n    values (v_uid, v_action, case when p_appareil = 'Téléphone' then 'Téléphone' else 'Ordinateur' end)\n    returning id into v_id;\n  else\n    update public.activite_sessions set dernier_signal = now(), action = v_action where id = v_id;\n  end if;\n\n  if v_prec is distinct from v_action then\n    insert into public.activite_evenements (session_id, action) values (v_id, v_action);\n  end if;\nend $function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_parcours_id bigint, p_lecon_id bigint, p_reponses jsonb",
+      "name": "soumettre_qcm_lecon",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.soumettre_qcm_lecon(p_parcours_id bigint, p_lecon_id bigint, p_reponses jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'public', 'auth'\nAS $function$\ndeclare\n  v_uid uuid := auth.uid();\n  v_module_slug text;\n  v_qcm jsonb;\n  v_questions jsonb;\n  v_n integer;\n  v_threshold integer;\n  v_score integer := 0;\n  v_i integer;\n  v_answer jsonb;\n  v_question jsonb;\n  v_answer_index integer;\n  v_passed boolean;\n  v_progression integer;\nbegin\n  if v_uid is null then\n    raise exception 'Authentification requise' using errcode = '42501';\n  end if;\n\n  select e.module_slug, l.contenu->'qcm'\n    into v_module_slug, v_qcm\n  from public.parcours p\n  join public.offre_ref_modules orm on orm.offre_slug = p.module_slug\n  join public.ref_lecons l on l.id = p_lecon_id and l.statut = 'publie'\n  join public.ref_chapitres c on c.id = l.chapitre_id\n  join public.ref_etapes e on e.id = c.etape_id and e.module_slug = orm.ref_module_slug\n  where p.id = p_parcours_id and p.user_id = v_uid and p.statut = 'en_cours'\n  limit 1;\n\n  if v_module_slug is null then\n    raise exception 'Parcours actif ou leçon associée introuvable pour cet utilisateur' using errcode = '42501';\n  end if;\n\n  if v_qcm is null or jsonb_typeof(v_qcm->'questions') <> 'array' then\n    raise exception 'Le QCM de cette leçon est indisponible' using errcode = '22023';\n  end if;\n\n  if exists (\n    select 1\n    from public.ref_lecons prev\n    join public.ref_chapitres pc on pc.id = prev.chapitre_id\n    join public.ref_etapes pe on pe.id = pc.etape_id\n    where pe.module_slug = v_module_slug\n      and prev.statut = 'publie'\n      and (pe.ordre, pc.ordre, prev.ordre, prev.numero, prev.id) <\n          (select ce.ordre, cc.ordre, cur.ordre, cur.numero, cur.id\n           from public.ref_lecons cur\n           join public.ref_chapitres cc on cc.id = cur.chapitre_id\n           join public.ref_etapes ce on ce.id = cc.etape_id\n           where cur.id = p_lecon_id)\n      and not exists (\n        select 1 from public.suivi_lecons s\n        where s.parcours_id = p_parcours_id and s.lecon_id = prev.id\n          and s.user_id = v_uid and s.validee = true\n      )\n  ) then\n    raise exception 'Cette leçon est verrouillée : valide d’abord la précédente.' using errcode = '42501';\n  end if;\n\n  v_questions := v_qcm->'questions';\n  v_n := jsonb_array_length(v_questions);\n  if p_reponses is null or jsonb_typeof(p_reponses) <> 'array'\n     or jsonb_array_length(p_reponses) <> v_n or v_n = 0 then\n    raise exception 'Le nombre de réponses ne correspond pas au QCM.' using errcode = '22023';\n  end if;\n\n  v_threshold := coalesce((v_qcm->>'seuil_reussite')::integer, 4);\n  if v_threshold < 1 or v_threshold > v_n then\n    raise exception 'Seuil de réussite invalide pour ce QCM.' using errcode = '22023';\n  end if;\n\n  for v_i in 0..(v_n - 1) loop\n    v_answer := p_reponses->v_i;\n    v_question := v_questions->v_i;\n    if jsonb_typeof(v_answer) <> 'number' or v_answer::text !~ '^[0-9]+$' then\n      raise exception 'Chaque réponse doit être un indice entier.' using errcode = '22023';\n    end if;\n    v_answer_index := v_answer::text::integer;\n    if v_answer_index < 0 or v_answer_index >= jsonb_array_length(v_question->'choix') then\n      raise exception 'Indice de réponse invalide.' using errcode = '22023';\n    end if;\n    if v_answer_index = (v_question->>'reponse')::integer then\n      v_score := v_score + 1;\n    end if;\n  end loop;\n\n  v_passed := v_score >= v_threshold;\n\n  insert into public.suivi_lecons (\n    user_id, parcours_id, lecon_id, tentatives,\n    dernier_score, meilleur_score, reponses, validee, date_validation, updated_at\n  ) values (\n    v_uid, p_parcours_id, p_lecon_id, 1,\n    v_score, v_score, p_reponses, v_passed,\n    case when v_passed then now() else null end, now()\n  )\n  on conflict (parcours_id, lecon_id) do update set\n    tentatives = public.suivi_lecons.tentatives + 1,\n    dernier_score = excluded.dernier_score,\n    meilleur_score = greatest(coalesce(public.suivi_lecons.meilleur_score, 0), excluded.meilleur_score),\n    reponses = excluded.reponses,\n    validee = public.suivi_lecons.validee or excluded.validee,\n    date_validation = case\n      when public.suivi_lecons.validee then public.suivi_lecons.date_validation\n      when excluded.validee then now()\n      else null\n    end,\n    updated_at = now();\n\n  select s.validee into v_passed\n  from public.suivi_lecons s\n  where s.parcours_id = p_parcours_id and s.lecon_id = p_lecon_id and s.user_id = v_uid;\n\n  select progression into v_progression\n  from public.parcours where id = p_parcours_id and user_id = v_uid;\n\n  return jsonb_build_object(\n    'lecon_id', p_lecon_id,\n    'score', v_score,\n    'sur', v_n,\n    'seuil', v_threshold,\n    'reussite', coalesce(v_passed, false),\n    'validee', coalesce(v_passed, false),\n    'progression_parcours', coalesce(v_progression, 0),\n    'message', case\n      when coalesce(v_passed, false) then 'Leçon validée. La prochaine leçon peut être débloquée.'\n      else 'Leçon non validée. Reprends les notions et réessaie.'\n    end\n  );\nend;\n$function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "touch_updated_at",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.touch_updated_at()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nbegin new.updated_at = now(); return new; end $function$\n",
+      "security_definer": false
+    },
+    {
+      "args": "p_email text",
+      "name": "utilisateur_par_email",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.utilisateur_par_email(p_email text)\n RETURNS TABLE(id uuid, confirme boolean, est_admin boolean)\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select u.id, u.email_confirmed_at is not null, exists(select 1 from public.admins a where a.user_id = u.id)\n  from auth.users u where lower(u.email) = lower(trim(p_email)) limit 1;\n$function$\n",
+      "security_definer": true
+    },
+    {
+      "args": "p_paiement bigint",
+      "name": "valider_paiement",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.valider_paiement(p_paiement bigint)\n RETURNS integer\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v_insc bigint; v_user uuid; v_n integer := 0;\nbegin\n  if not (select public.is_admin()) then raise exception 'acces refuse'; end if;\n  select inscription_id into v_insc from public.paiements where id = p_paiement;\n  if v_insc is null then raise exception 'paiement introuvable'; end if;\n  update public.paiements set statut = 'valide' where id = p_paiement;\n  update public.inscriptions set statut = 'payee' where id = v_insc;\n  select coalesce(i.user_id, (select u.id from auth.users u\n           where lower(u.email) = lower(i.email) and u.email_confirmed_at is not null limit 1))\n    into v_user from public.inscriptions i where i.id = v_insc;\n  if v_user is not null then\n    update public.inscriptions set user_id = v_user where id = v_insc and user_id is null;\n    insert into public.parcours (user_id, module_slug, date_debut, date_fin)\n    select v_user, im.module_slug, current_date,\n           public.fin_acces(current_date, m.duree_semaines)\n    from public.inscription_modules im join public.modules m on m.slug = im.module_slug\n    where im.inscription_id = v_insc\n    on conflict (user_id, module_slug) do nothing;\n    get diagnostics v_n = row_count;\n  end if;\n  return v_n;\nend $function$\n",
+      "security_definer": true
+    }
+  ]
+}
