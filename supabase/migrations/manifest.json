@@ -1,0 +1,127 @@
+{
+  "project_id": "klviqwjlttmghffgcvmw",
+  "region": "eu-west-1",
+  "captured_at": "2026-12-15",
+  "migrations": [
+    {
+      "version": "20261212145850",
+      "name": "vibelab_schema_initial"
+    },
+    {
+      "version": "20261212150158",
+      "name": "espace_candidat_parcours"
+    },
+    {
+      "version": "20261212150420",
+      "name": "fonction_creer_inscription"
+    },
+    {
+      "version": "20261212150614",
+      "name": "role_administrateur"
+    },
+    {
+      "version": "20261212150759",
+      "name": "paiements_momo_et_validation"
+    },
+    {
+      "version": "20261212232056",
+      "name": "sauvegarde_avant_referentiel"
+    },
+    {
+      "version": "20261212232109",
+      "name": "referentiel_structure"
+    },
+    {
+      "version": "20261212232136",
+      "name": "referentiel_donnees_modules_etapes"
+    },
+    {
+      "version": "20261212232200",
+      "name": "referentiel_donnees_chapitres"
+    },
+    {
+      "version": "20261212232241",
+      "name": "referentiel_droits_api"
+    },
+    {
+      "version": "20261212232508",
+      "name": "droits_api_tables_existantes"
+    },
+    {
+      "version": "20261212233523",
+      "name": "badges_comptes_verifies"
+    },
+    {
+      "version": "20261212234831",
+      "name": "badges_droit_lecture"
+    },
+    {
+      "version": "20261213001102",
+      "name": "securiser_inscriptions_et_rattacher_comptes"
+    },
+    {
+      "version": "20261213001846",
+      "name": "matricules_et_comptes_eleves"
+    },
+    {
+      "version": "20261213002629",
+      "name": "retrait_identifiants_candidat"
+    },
+    {
+      "version": "20261213004638",
+      "name": "droits_service_role_comptes_eleves"
+    },
+    {
+      "version": "20261213071939",
+      "name": "paiement_en_deux_tranches"
+    },
+    {
+      "version": "20261213081326",
+      "name": "harden_payments_profiles_and_qcm"
+    },
+    {
+      "version": "20261213081359",
+      "name": "validate_public_enrollment_rpc"
+    },
+    {
+      "version": "20261213081413",
+      "name": "add_missing_fk_indexes"
+    },
+    {
+      "version": "20261213214940",
+      "name": "activer_rls_sauvegarde_ref_lecons"
+    },
+    {
+      "version": "20261213215218",
+      "name": "acces_complet_parcours"
+    },
+    {
+      "version": "20261213215407",
+      "name": "retrait_acces_complet_parcours"
+    },
+    {
+      "version": "20261213220447",
+      "name": "suivi_activite_eleves"
+    },
+    {
+      "version": "20261214073108",
+      "name": "create_temoignages_public_page"
+    },
+    {
+      "version": "20261214073424",
+      "name": "equipe_admin_masquer_note_interne_anon"
+    },
+    {
+      "version": "20261214081938",
+      "name": "extend_temoignages_contributors_and_metadata"
+    },
+    {
+      "version": "20261214092234",
+      "name": "duree_acces_conforme_et_limite_modules"
+    },
+    {
+      "version": "20261214231432",
+      "name": "captures_de_paiement"
+    }
+  ]
+}
